@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bluetooth Controller</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+<!-- LOGIN PAGE -->
+<section id="login">
+  <form class="login-card" id="loginForm">
+    <h1>Bluetooth Controller</h1>
+    <p>Masuk untuk membuka kontrol Bluetooth.</p>
+    <div class="field"><label for="user">Username</label><input id="user" autocomplete="username" required></div>
+    <div class="field"><label for="pass">Password</label><input id="pass" type="password" autocomplete="current-password" required></div>
+    <div class="error" id="loginErr"></div>
+    <button class="btn-primary" type="submit">Log In</button>
+  </form>
+</section>
+
+
+<!-- CONTROLLER PAGE -->
+<main id="app" class="hidden">
+  <div class="panel head">
+    <h1>Bluetooth<br>Controller</h1>
+    <div class="status"><span class="dot" id="dot"></span><span id="statusTxt">Disconnected</span></div>
+  </div>
+
+
+  <div class="actions">
+    <button id="btnBT">Connect Bluetooth</button>
+    <button id="btnOut">Log Out</button>
+  </div>
+
+
+  <div class="panel nav">
+    <h2>NAVIGATION</h2>
+    <div class="dpad">
+      <button class="up"    data-cmd="F" aria-label="Maju">↑</button>
+      <button class="left"  data-cmd="L" aria-label="Kiri">←</button>
+      <button class="right" data-cmd="R" aria-label="Kanan">→</button>
+      <button class="down"  data-cmd="B" aria-label="Mundur">↓</button>
+    </div>
+    <button id="btnStop">STOP</button>
+  </div>
+
+
+  <div class="panel view">
+    <div class="grid"><div id="truck"></div></div>
+    <div class="cmd" id="cmdTxt">Idle</div>
+  </div>
+
+
+  <div class="tut">
+    <h3>Tutorial</h3>
+    1) Tekan Connect Bluetooth lalu pilih micro:bit.
+    2) Tahan tombol arah (atau tombol panah keyboard) untuk bergerak.
+    3) Tekan STOP (atau spasi) kapan saja untuk berhenti.
+  </div>
+</main>
+<script type="module">
+    import { initializeApp } from "https://gstatic.com";
+    import { getFirestore } from "https://gstatic.com";
+    
+    const firebaseConfig = {
+  
+      apiKey: "AIzaSyCycDKp226NGyfIuv8XmaAupcu52DMWC7A",
+      authDomain: "iot-kelas-8-sem1-f69bc.firebaseapp.com",
+      projectId: "iot-kelas-8-sem1-f69bc",
+      storageBucket: "iot-kelas-8-sem1-f69bc.firebasestorage.app",
+      messagingSenderId: "853468096601",
+      appId: "1:853468096601:web:5703747c6bd664f4d62948",
+      measurementId: "G-ZQPGEVR1R0"
+};
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+  </script>
+
+<script src="script.js"></script>
+</body>
+</html>
