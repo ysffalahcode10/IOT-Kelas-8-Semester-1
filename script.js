@@ -1,34 +1,3 @@
-/* ===== Auth: username & password bebas (asal tidak kosong) ===== */
-const $ = id => document.getElementById(id);
-
-
-function showApp(on){
-  $("login").classList.toggle("hidden", on);
-  $("app").classList.toggle("hidden", !on);
-}
-$("loginForm").addEventListener("submit", e=>{
-  e.preventDefault();
-  const u=$("user").value.trim(), p=$("pass").value;
-  if(u && p){
-    try{sessionStorage.setItem("auth","1")}catch(_){}
-    $("loginErr").textContent=""; showApp(true);
-  } else $("loginErr").textContent="Isi username dan password.";
-});
-$("btnOut").addEventListener("click", ()=>{
-  disconnectBT();
-  try{sessionStorage.removeItem("auth")}catch(_){}
-  $("pass").value=""; showApp(false);
-});
-try{ if(sessionStorage.getItem("auth")==="1") showApp(true); }catch(_){}
-
-
-/* ===== Bluetooth UART ===== */
-const UART_SERVICE = "6e400001-b5a3-f393-e0a9-e50e24dcca9e";
-const UART_TX = "6e400002-b5a3-f393-e0a9-e50e24dcca9e";
-const ALT_SERVICE = "0000ffe0-0000-1000-8000-00805f9b34fb";
-const ALT_CHARACTERISTIC = "0000ffe1-0000-1000-8000-00805f9b34fb";
-let device=null, rxChar=null;
-
 
 function setStatus(on){
   $("dot").classList.toggle("on", on);
@@ -72,7 +41,7 @@ async function connectBT(){
     device = null;
     setStatus(false);
     if(err.name !== "NotFoundError"){
-      setBluetoothError(Koneksi Bluetooth gagal: ${err.message || "periksa perangkat dan coba lagi."});
+      setBluetoothError(`Koneksi Bluetooth gagal: ${err.message || "periksa perangkat dan coba lagi."}`);
     }
   }finally{
     $("btnBT").disabled = false;
@@ -98,7 +67,6 @@ $("btnBT").addEventListener("click", ()=>{
   else connectBT();
 });
 
-
 let queue = Promise.resolve();
 function send(command){
   if(!rxChar) return false;
@@ -117,11 +85,10 @@ function send(command){
     throw new Error("Karakteristik UART tidak mendukung penulisan.");
   }).catch(err=>{
     console.error("Bluetooth command failed:", err);
-    setBluetoothError(Perintah gagal dikirim: ${err.message || "koneksi Bluetooth terputus."});
+    setBluetoothError(`Perintah gagal dikirim: ${err.message || "koneksi Bluetooth terputus."}`);
   });
   return true;
 }
-
 
 /* ===== Controls ===== */
 const COMMANDS={F:"DOWN",B:"UP",L:"LEFT",R:"RIGHT",S:"STOP"};
@@ -149,7 +116,6 @@ document.querySelectorAll(".dpad button").forEach(button=>{
   button.addEventListener("lostpointercapture", stop);
 });
 $("btnStop").addEventListener("click", ()=>drive("S"));
-
 
 /* Keyboard */
 const MOVEMENT_KEYS={
@@ -185,7 +151,7 @@ addEventListener("keydown", event=>{
   if(!cmd || !rxChar) return;
   event.preventDefault();
   heldKeys.push(event.code);
-  const button=document.querySelector(.dpad button[data-cmd="${cmd}"]);
+  const button=document.querySelector(`.dpad button[data-cmd="${cmd}"]`);
   if(button) button.classList.add("active");
   drive(cmd);
 });
@@ -195,7 +161,7 @@ addEventListener("keyup", event=>{
   const index=heldKeys.lastIndexOf(event.code);
   if(index<0) return;
   heldKeys.splice(index,1);
-  const button=document.querySelector(.dpad button[data-cmd="${cmd}"]);
+  const button=document.querySelector(`.dpad button[data-cmd="${cmd}"]`);
   if(button) button.classList.remove("active");
   if(heldKeys.length) drive(MOVEMENT_KEYS[heldKeys[heldKeys.length-1]]);
   else drive("S");
